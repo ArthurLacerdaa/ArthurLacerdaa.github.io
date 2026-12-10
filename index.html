@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arthur Lacerda · Desenvolvedor Full Stack</title>
+<meta name="description" content="Portfólio de Arthur Lacerda, estudante de Engenharia de Software, estagiário na DeepSoft e desenvolvedor full stack: backend em Python e Django, web, mobile, bots e Android TV feitos para problemas reais.">
+<meta property="og:title" content="Arthur Lacerda · Desenvolvedor Full Stack">
+<meta property="og:description" content="Código que gente de verdade usa.">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23e9e0d0'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial Black,Arial' font-weight='900' font-size='26' fill='%23111'%3EAL%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+@property --h{syntax:'<length>';inherits:true;initial-value:18px}
+:root{
+  --bg:#111111; --bg2:#171716; --card:#1b1a19; --line:#2a2826;
+  --cream:#e9e0d0; --muted:#8c857a; --dim:#3a3733;
+  --acc:#2de2c7; --acc2:#8ff3e3; --ink:#06201c;
+  --display:"Anton","Impact","Haettenschweiler","Arial Narrow Bold",sans-serif;
+  --body:"Inter",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;overflow-x:clip}
+body{background:var(--bg);color:var(--cream);font-family:var(--body);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit}
+::selection{background:var(--acc);color:var(--ink)}
+.fine, .fine *{cursor:none!important}
+.mono{font-family:var(--mono)}
+.eyebrow{font-family:var(--mono);font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
+
+/* grão de filme sutil */
+body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:90;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 1s steps(4) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(0,0)}}
+
+/* cursor */
+#cur,#ring{position:fixed;left:0;top:0;pointer-events:none;z-index:100;border-radius:50%;display:none}
+.fine #cur,.fine #ring{display:block}
+#cur{width:10px;height:10px;margin:-5px 0 0 -5px;background:var(--acc);transition:opacity .2s,width .25s,height .25s,margin .25s}
+#ring{width:38px;height:38px;margin:-19px 0 0 -19px;border:1px solid rgba(233,224,208,.35);transition:width .3s cubic-bezier(.2,.8,.2,1),height .3s cubic-bezier(.2,.8,.2,1),margin .3s cubic-bezier(.2,.8,.2,1),opacity .3s,background .3s,border-color .3s}
+#ring.hot{width:74px;height:74px;margin:-37px 0 0 -37px;background:rgba(45,226,199,.12);border-color:var(--acc)}
+#ring.hide,#cur.hide{opacity:0}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto 0;z-index:80;display:flex;justify-content:space-between;align-items:flex-start;padding:26px 34px;pointer-events:none}
+nav>*{pointer-events:auto}
+.mark{width:44px;height:44px;border-radius:50%;background:var(--cream);color:#111;display:grid;place-items:center;font-family:var(--display);font-size:1.05rem;letter-spacing:.02em}
+nav ul{list-style:none;text-align:right}
+nav li a{display:inline-block;font-family:var(--mono);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);padding:3px 0;transition:color .2s}
+nav li a:hover,nav li a.on{color:var(--cream)}
+#bar{position:fixed;top:0;left:0;height:2px;width:100%;background:var(--acc);transform-origin:0 50%;transform:scaleX(0);z-index:85}
+
+/* títulos com letras que sobem */
+.split .ln{display:block;overflow:hidden;padding-bottom:.04em}
+.split .c{display:inline-block;transform:translateY(105%);transition:transform .9s cubic-bezier(.2,.85,.2,1)}
+.split.in .c{transform:none}
+
+/* HERO */
+#hero{height:100vh;height:100svh;min-height:600px;position:relative;overflow:hidden;background:#000}
+.layer{position:absolute;inset:0}
+.layer.base{z-index:1}
+.layer.alt{clip-path:circle(0px at 50% 50%);pointer-events:none;z-index:2;background:#000}
+.photo{position:absolute;left:50%;bottom:0;height:94%;aspect-ratio:896/923;transform:translateX(-50%);max-width:none}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 0;
+  -webkit-mask-image:radial-gradient(62% 70% at 50% 42%,#000 58%,transparent 100%);mask-image:radial-gradient(62% 70% at 50% 42%,#000 58%,transparent 100%)}
+.base .photo img{filter:grayscale(1) contrast(1.08) brightness(.62)}
+.alt .photo img{filter:saturate(1.15) brightness(1.02)}
+.alt::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--lx,50%) var(--ly,50%),rgba(45,226,199,.0) 0,rgba(45,226,199,.14) 100%);pointer-events:none}
+.hblock{position:absolute;left:0;right:0;bottom:7vh;text-align:center;z-index:3}
+.hmeta{font-family:var(--mono);font-size:.74rem;letter-spacing:.32em;text-transform:uppercase;color:var(--cream);margin-bottom:18px;opacity:.85}
+.htxt{font-family:var(--display);font-weight:400;font-size:clamp(3.4rem,8.6vw,9.4rem);line-height:.9;text-transform:uppercase;letter-spacing:.005em;text-shadow:0 6px 40px rgba(0,0,0,.55)}
+.htxt .acc{color:var(--acc)}
+.alt .htxt{color:var(--acc)}
+.alt .hmeta{visibility:hidden}
+.htxt .ln{display:block;white-space:nowrap;padding-top:.14em;margin-top:-.14em}
+.split.htxt .ln{overflow:hidden}
+#lensRing{position:absolute;left:0;top:0;border-radius:50%;border:1.5px solid var(--acc);pointer-events:none;z-index:4;box-shadow:0 0 40px rgba(45,226,199,.35),inset 0 0 30px rgba(45,226,199,.18)}
+.hside{position:absolute;bottom:34px;z-index:5;font-family:var(--mono);font-size:.7rem;letter-spacing:.22em;color:var(--muted);text-transform:uppercase}
+.hside.r{right:6vw;display:flex;align-items:center;gap:10px}
+.hside.r::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc);animation:pulse 2s infinite}
+.kb-slot{height:420px;position:relative}
+.scroll-cue{z-index:5;position:absolute;left:6vw;bottom:30px;font-family:var(--mono);font-size:.7rem;letter-spacing:.22em;color:var(--muted);display:flex;align-items:center;gap:12px;text-transform:uppercase}
+.scroll-cue i{display:block;width:48px;height:1px;background:var(--dim);position:relative;overflow:hidden}
+.scroll-cue i::after{content:"";position:absolute;inset:0;background:var(--acc);animation:cue 1.8s cubic-bezier(.6,0,.2,1) infinite}
+@keyframes cue{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+
+/* TECLADO 3D (fixo, viaja entre as seções) */
+#kb{position:fixed;left:0;top:0;z-index:40;perspective:1400px;will-change:transform,opacity}
+.tilt{transform-style:preserve-3d;will-change:transform}
+.board{display:grid;grid-template-columns:repeat(6,74px);gap:10px;padding:18px;border-radius:24px;background:linear-gradient(145deg,#1e1d1b,#0b0b0a);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 0 0 1px #000;transform-style:preserve-3d;position:relative}
+.board::before{content:"";position:absolute;inset:0;border-radius:24px;background:#050505;transform:translateZ(-14px)}
+.board::after{content:"";position:absolute;inset:8% 4% -6% 4%;border-radius:40px;background:rgba(0,0,0,.55);filter:blur(28px);transform:translateZ(-30px)}
+.key{width:74px;height:74px;position:relative;transform-style:preserve-3d;border:0;background:none;padding:0;--h:18px;transition:--h .32s cubic-bezier(.34,1.7,.5,1)}
+.key.down{--h:4px;transition:--h .09s ease-out}
+.key .l{position:absolute;inset:0;border-radius:14px;background:var(--d);transform:translateZ(calc(var(--h) * var(--i) / 5))}
+.key .cap{position:absolute;inset:0;border-radius:14px;transform:translateZ(var(--h));
+  background:radial-gradient(120% 120% at 30% 20%,var(--c2) 0%,var(--c) 55%,var(--d) 130%);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.28),inset 0 -6px 10px rgba(0,0,0,.22);
+  display:grid;place-items:center;transition:filter .2s}
+.key .cap img{width:40px;height:40px;filter:brightness(0) invert(1) drop-shadow(0 1px 0 rgba(0,0,0,.25));pointer-events:none}
+.key.down .cap{filter:brightness(1.15)}
+
+/* SOBRE */
+#sobre{padding:22vh 6vw 18vh;position:relative}
+.lightup{font-family:var(--body);font-weight:800;font-size:clamp(1.9rem,4.4vw,4.2rem);line-height:1.08;letter-spacing:-.035em;max-width:1200px;margin-top:28px}
+.lightup .w{color:var(--dim);transition:color .25s}
+.lightup .w.on{color:var(--cream)}
+.lightup .w.hl.on{color:var(--acc)}
+.bio{display:grid;grid-template-columns:repeat(3,1fr);gap:4vw;margin-top:10vh;max-width:1200px}
+.bio p:not(.eyebrow){color:var(--muted);font-size:1.05rem;margin-top:14px;line-height:1.65}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:10vh;max-width:1200px;border-top:1px solid var(--line);padding-top:34px}
+.facts b{display:block;font-family:var(--display);font-size:clamp(2.6rem,5vw,4.4rem);line-height:1;color:var(--cream);font-weight:400}
+.facts span{color:var(--muted);font-size:.95rem}
+
+/* STACK */
+#stack{min-height:115vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:5vw;align-items:center;padding:10vh 6vw;position:relative}
+.big{font-family:var(--display);font-weight:400;font-size:clamp(3rem,7vw,7rem);line-height:.92;text-transform:uppercase}
+.split .ln{white-space:nowrap}
+.hint{font-family:var(--mono);font-size:.78rem;color:var(--muted);margin-top:14px}
+.skill-out{margin-top:7vh;min-height:190px}
+.skill-out .sk{font-family:var(--display);font-size:clamp(2.6rem,6vw,5.2rem);line-height:.95;text-transform:uppercase;color:var(--acc)}
+.skill-out .q{font-size:clamp(1.05rem,1.8vw,1.35rem);color:var(--cream);max-width:440px;margin-top:10px}
+.skill-out.swap .sk,.skill-out.swap .q{animation:pop .45s cubic-bezier(.2,.9,.2,1)}
+@keyframes pop{from{opacity:0;transform:translateY(18px) skewY(3deg)}to{opacity:1;transform:none}}
+#stack .kb-slot{height:520px}
+
+/* PROJETOS (rolagem lateral) */
+#projetos{position:relative}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.ptop{position:absolute;top:30px;left:6vw;right:6vw;display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:.74rem;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;padding-left:64px}
+.pprog{width:160px;height:2px;background:var(--line);position:relative;overflow:hidden}
+.pprog i{position:absolute;inset:0;background:var(--acc);transform-origin:0 50%;transform:scaleX(0)}
+.track{display:flex;align-items:center;gap:5vw;padding:0 8vw;will-change:transform;width:max-content}
+.pintro{width:min(46vw,560px);flex-shrink:0}
+.pintro p{color:var(--muted);margin-top:22px;max-width:380px;font-size:1.05rem}
+.pintro .arrow{font-family:var(--mono);color:var(--acc);margin-top:28px;display:inline-flex;gap:10px;align-items:center}
+.pcard{width:min(80vw,1040px);height:min(72vh,620px);flex-shrink:0;perspective:1400px}
+.pc-in{height:100%;display:grid;grid-template-columns:1.12fr 1fr;background:var(--card);border:1px solid var(--line);border-radius:26px;overflow:hidden;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.2,1);will-change:transform}
+.pc-vis{position:relative;overflow:hidden;background:radial-gradient(110% 90% at 70% 10%,#2a2520,#141312 70%);display:flex;align-items:center;justify-content:center}
+.pc-par{width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:34px;will-change:transform}
+.pc-info{padding:40px 38px;display:flex;flex-direction:column;overflow:auto}
+.pnum{font-family:var(--mono);font-size:.75rem;color:var(--muted);letter-spacing:.18em}
+.pc-info h3{font-family:var(--display);font-weight:400;font-size:clamp(2rem,3.3vw,3.1rem);line-height:.95;text-transform:uppercase;margin:12px 0 10px}
+.psub{color:var(--acc);font-weight:600;font-size:.95rem;margin-bottom:14px}
+.pc-info p{color:var(--muted);font-size:.95rem;margin-bottom:12px}
+.pc-info ul{list-style:none;margin-bottom:16px}
+.pc-info li{color:#b5ad9f;font-size:.88rem;padding-left:16px;position:relative;margin-bottom:5px}
+.pc-info li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--acc)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px}
+.tags span{font-family:var(--mono);font-size:.68rem;padding:4px 9px;border:1px solid var(--line);border-radius:999px;color:var(--muted)}
+.plinks{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:.88rem;padding:12px 20px;border-radius:999px;border:1px solid var(--dim);transition:background .25s,color .25s,border-color .25s;will-change:transform}
+.btn:hover{border-color:var(--cream)}
+.btn.solid{background:var(--acc);border-color:var(--acc);color:#111}
+.btn.solid:hover{background:var(--cream);border-color:var(--cream)}
+.btn.off{color:var(--muted);border-style:dashed}
+.badge{position:absolute;top:18px;left:18px;z-index:3;font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;padding:6px 11px;border-radius:999px;background:rgba(17,17,17,.75);border:1px solid var(--line);display:flex;align-items:center;gap:7px;color:var(--cream)}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--acc);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(45,226,199,.6)}70%{box-shadow:0 0 0 8px rgba(45,226,199,0)}100%{box-shadow:0 0 0 0 rgba(45,226,199,0)}}
+.cap-note{position:absolute;bottom:12px;right:16px;font-family:var(--mono);font-size:.6rem;color:#5d574f;z-index:3}
+.browser{width:100%;border-radius:12px;overflow:hidden;border:1px solid #2d2a27;background:#0d0d0d;box-shadow:0 30px 60px -20px rgba(0,0,0,.8)}
+.browser .bb{display:flex;gap:6px;align-items:center;padding:9px 12px;border-bottom:1px solid #2d2a27}
+.browser .bb i{width:9px;height:9px;border-radius:50%;background:#34302c}
+.browser .bb em{font-style:normal;font-family:var(--mono);font-size:.66rem;color:var(--muted);margin-left:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* mock TV */
+.tv{width:100%;max-width:500px}
+.tv-s{aspect-ratio:16/9;background:linear-gradient(160deg,#16314a,#0a1622);border:10px solid #050505;border-radius:14px;padding:5% 5.5%;display:flex;flex-direction:column;gap:5%;box-shadow:0 30px 70px -25px #000}
+.tv-s:has(img){padding:0;overflow:hidden}
+.tv-s img{width:100%;height:100%;object-fit:cover;display:block}
+.tv-t{display:flex;justify-content:space-between;align-items:baseline;color:#fff}
+.tv-t b{font-family:var(--body);font-size:clamp(.75rem,1.5vw,1.1rem)}
+.tv-t span{font-family:var(--mono);font-size:clamp(.45rem,.9vw,.66rem);color:#b8cbe0}
+.tv-g{flex:1;display:grid;grid-template-columns:1.4fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:5%}
+.ch{border-radius:8px;background:#1d3a55;display:flex;align-items:flex-end;padding:7%;font-weight:800;color:#fff;font-size:clamp(.5rem,1.05vw,.8rem);line-height:1.1}
+.ch.hero{grid-row:span 2;background:linear-gradient(150deg,#8ff3e3,var(--acc));color:#06201c;font-size:clamp(.75rem,1.7vw,1.25rem);outline:3px solid #fff;outline-offset:3px;flex-direction:column;align-items:flex-start;justify-content:flex-end}
+.ch.hero small{font-family:var(--mono);font-weight:600;font-size:.55em;opacity:.8;margin-top:4px}
+.ch:nth-child(3){background:#27476b}.ch:nth-child(4){background:#2d5a4c}.ch:nth-child(5){background:#4b3a6b}
+.tv-f{display:flex;justify-content:center}
+.tv-f span{font-family:var(--mono);font-size:clamp(.45rem,.9vw,.64rem);background:rgba(255,255,255,.1);color:#fff;padding:4px 10px;border-radius:999px}
+.tv-st{width:30%;height:10px;margin:0 auto;background:#050505;border-radius:0 0 8px 8px}
+/* mock Discord */
+.dc{width:100%;max-width:450px;background:#313338;border-radius:12px;padding:18px;font-size:.8rem;color:#dbdee1;box-shadow:0 30px 70px -25px #000}
+.dc-t{font-weight:800;font-size:1.05rem;color:#f2f3f5;margin-bottom:8px}
+.dc-tags{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.dc-tags span{font-size:.68rem;padding:2px 8px;border-radius:999px;background:#41434a}
+.dc-tags .ar{background:#5a2a26;color:#ffb4ab}
+.dc-m{display:flex;gap:11px}
+.dc-av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--acc),#128a78);flex-shrink:0;display:grid;place-items:center;font-weight:800;color:#111;font-size:.75rem}
+.dc-n{color:#f2f3f5;font-weight:600}
+.dc-n em{font-style:normal;font-size:.6rem;background:#5865f2;color:#fff;padding:1px 5px;border-radius:4px;margin-left:5px;vertical-align:2px}
+.dc-e{margin-top:6px;border-left:4px solid #e74c3c;background:#2b2d31;border-radius:4px;padding:11px 13px}
+.dc-e b{color:#f2f3f5;display:block;margin-bottom:6px}
+.dc-f{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin-bottom:9px;font-size:.72rem}
+.dc-f span{color:#949ba4;display:block;font-size:.62rem;text-transform:uppercase;letter-spacing:.04em}
+.dc-c{font-family:var(--mono);font-size:.66rem;background:#1e1f22;padding:7px 9px;border-radius:4px;color:#b5bac1;word-break:break-all}
+.dc-b{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.dc-b span{font-size:.7rem;padding:5px 11px;border-radius:4px;background:#4e5058;color:#fff}
+.dc-b span:first-child{background:#248046}
+.dc-r{display:inline-block;margin-top:8px;font-size:.72rem;background:#3a3c5a;border:1px solid #5865f2;border-radius:6px;padding:2px 8px}
+/* mock celular */
+.phone{width:220px;aspect-ratio:9/19;background:#050505;border-radius:34px;padding:10px;box-shadow:0 30px 70px -25px #000}
+.phones{display:flex;gap:22px;align-items:center}
+.phones .phone:last-child{transform:translateY(26px)}
+.phone.shot .ph{padding:0;background:#000}
+.phone.shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.ph{height:100%;border-radius:26px;background:#f4f1ec;color:#1c1a17;padding:26px 14px 14px;display:flex;flex-direction:column;gap:10px;font-size:.7rem;overflow:hidden}
+.ph-h{font-weight:800;font-size:.95rem}
+.ph-s{color:#7a736a;font-size:.62rem;margin-top:-8px}
+.ph-bal{background:#1c1a17;color:#fff;border-radius:14px;padding:12px}
+.ph-bal span{font-size:.58rem;color:#b3aa9e;display:block}
+.ph-bal b{font-size:1.1rem}
+.ph-row{display:flex;gap:8px}
+.ph-row div{flex:1;background:#fff;border-radius:12px;padding:9px;border:1px solid #e6e1d9}
+.ph-row span{font-size:.55rem;color:#7a736a;display:block}
+.ph-row b{font-size:.75rem}
+.up{color:#1a9c5b}.dn{color:#d6453d}
+.ph-bars{background:#fff;border:1px solid #e6e1d9;border-radius:12px;padding:10px;display:flex;align-items:flex-end;gap:6px;height:80px}
+.ph-bars i{flex:1;border-radius:4px 4px 0 0;background:#9fd8bb}
+.ph-bars i:nth-child(even){background:#9fe7dc}
+.ph-l div{display:flex;justify-content:space-between;padding:6px 2px;border-bottom:1px solid #e6e1d9;font-size:.6rem}
+
+/* CONTATO */
+#contato{min-height:100vh;display:grid;grid-template-columns:1.3fr 1fr;align-items:center;padding:16vh 6vw 10vh;position:relative}
+.mail{display:inline-block;margin-top:34px;font-family:var(--body);font-weight:800;font-size:clamp(1.1rem,2.6vw,2.2rem);letter-spacing:-.02em;border-bottom:3px solid var(--acc);padding-bottom:6px;word-break:break-all;transition:color .25s}
+.mail:hover{color:var(--acc)}
+.socials{display:flex;gap:12px;margin-top:40px;flex-wrap:wrap}
+.socials .btn{width:58px;height:58px;padding:0;justify-content:center}
+.socials svg{width:24px;height:24px;fill:currentColor}
+#contato p.lead{color:var(--muted);max-width:460px;margin-top:22px;font-size:1.08rem}
+#contato .kb-slot{height:380px}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:26px 6vw;border-top:1px solid var(--line);font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;color:#5d574f;text-transform:uppercase}
+
+/* responsivo */
+@media (max-width:900px){
+  nav{padding:18px 20px}
+  nav ul{display:none}
+  .photo{height:78%;bottom:14%}
+  .hblock{bottom:5vh}
+  .hmeta{font-size:.6rem;letter-spacing:.24em;margin-bottom:12px}
+  .htxt{font-size:clamp(2.6rem,12.4vw,6rem)}
+  .scroll-cue,.hside,.hside.r{display:none}
+  #sobre{padding:14vh 22px 12vh}
+  .facts{grid-template-columns:1fr 1fr;gap:20px}
+  .bio{grid-template-columns:1fr;gap:34px;margin-top:8vh}
+  #stack{grid-template-columns:1fr;padding:12vh 22px 8vh;min-height:auto}
+  #stack .kb-slot{height:330px;order:2}
+  .skill-out{margin-top:4vh;min-height:150px}
+  .ptop{left:22px;right:22px;padding-left:56px}
+  .track{gap:6vw;padding:0 7vw}
+  .pintro{width:78vw}
+  .pcard{width:84vw;height:min(76svh,680px)}
+  .pc-in{grid-template-columns:1fr;grid-template-rows:40% 1fr}
+  .pc-par{padding:18px}
+  .pc-info{padding:22px 20px}
+  .pc-info ul{display:none}
+  .pc-info p{font-size:.88rem}
+  .phone{width:130px}
+  .tv{max-width:330px}
+  .dc{max-width:330px;padding:12px;font-size:.7rem}
+  .dc-c{display:none}
+  #contato{grid-template-columns:1fr;padding:12vh 22px 8vh}
+  #contato .kb-slot{height:260px}
+}
+@media (prefers-reduced-motion:reduce){
+  body::after{animation:none}
+  .split .c{transform:none;transition:none}
+}
+</style>
+</head>
+<body>
+<div id="bar" aria-hidden="true"></div>
+<div id="cur" aria-hidden="true"></div>
+<div id="ring" aria-hidden="true"></div>
+
+<nav>
+  <a class="mark" href="#hero" aria-label="Início">AL</a>
+  <ul>
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#stack">Stack</a></li>
+    <li><a href="#projetos">Projetos</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+</nav>
+
+<!-- teclado 3D: um só, que viaja pelas seções -->
+<div id="kb" aria-label="Teclado com as tecnologias que uso"><div class="tilt"><div class="board" id="board"></div></div></div>
+
+<main>
+  <section id="hero">
+    <span data-anchor="hide" style="position:absolute;right:0;top:50%;width:10px;height:10px"></span>
+    <div class="layer base">
+      <div class="photo"><img src="img/arthur.jpg" alt="Foto de Arthur Lacerda" fetchpriority="high"></div>
+      <div class="hblock">
+        <p class="hmeta">Arthur Lacerda · Desenvolvedor Full Stack</p>
+        <h1 class="htxt split">
+          <span class="ln">Código que gente</span>
+          <span class="ln">de <span class="acc">verdade</span> usa.</span>
+        </h1>
+      </div>
+    </div>
+    <div class="layer alt" id="alt" aria-hidden="true">
+      <div class="photo"><img src="img/arthur.jpg" alt=""></div>
+      <div class="hblock">
+        <p class="hmeta">.</p>
+        <div class="htxt">
+          <span class="ln">Bugs que ninguém</span>
+          <span class="ln">nunca viu.</span>
+        </div>
+      </div>
+    </div>
+    <div id="lensRing" aria-hidden="true"></div>
+    <div class="scroll-cue" aria-hidden="true">role <i></i></div>
+    <div class="hside r" aria-hidden="true">Python · C# · JavaScript</div>
+  </section>
+
+  <section id="sobre">
+    <span data-anchor="hide" style="position:absolute;right:0;top:40%;width:10px;height:10px"></span>
+    <p class="eyebrow">Sobre mim</p>
+    <p class="lightup" id="lightup">Sou estudante de Engenharia de Software e estagiário na DeepSoft, onde ajudo a construir software científico para óleo e gás. Fora do expediente, gosto de <em>problema de verdade</em>: um sistema para uma comissão técnica comparar atletas, um app que controla o caixa de uma oficina e uma TV que a <em>minha avó de 82 anos</em> usa sozinha todo dia.</p>
+    <div class="bio">
+      <div><p class="eyebrow">Onde trabalho</p><p>Desde setembro de 2026 sou estagiário de desenvolvimento na DeepSoft, remoto. No dia a dia: C#, .NET e WPF em plugins para o Petrel, com testes, documentação técnica e Azure DevOps. O time em que trabalho recebeu o Prêmio ANP de Inovação Tecnológica de 2026.</p></div>
+      <div><p class="eyebrow">O que eu faço</p><p>Nos meus projetos, o forte é o backend: Python, Django e Flask, APIs REST, modelagem de banco e CRUD bem feito. No front, JavaScript, HTML e CSS responsivo. Quando precisa ir para o celular, PWA com Capacitor ou Flutter.</p></div>
+      <div><p class="eyebrow">De onde venho</p><p>Curso Engenharia de Software na Universidade de Vassouras desde 2024, no interior do Rio. Tenho inglês avançado, com o certificado Cambridge B2 First, então documentação em inglês não me assusta.</p></div>
+    </div>
+    <div class="facts">
+      <div><b>5</b><span>projetos em uso ou no ar</span></div>
+      <div><b>24</b><span>tecnologias no teclado aí embaixo</span></div>
+      <div><b>B2</b><span>inglês com certificado Cambridge</span></div>
+      <div><b>1</b><span>avó satisfeita com a TV</span></div>
+    </div>
+  </section>
+
+  <section id="stack">
+    <div>
+      <p class="eyebrow">Stack</p>
+      <h2 class="big split"><span class="ln">Minhas</span><span class="ln">ferramentas</span></h2>
+      <p class="hint" id="hint">(passe o mouse nas teclas ou aperte uma letra)</p>
+      <div class="skill-out" id="skillOut" aria-live="polite">
+        <div class="sk" id="skName">Python</div>
+        <p class="q" id="skQuip">Meu canivete suíço: API, script e análise de dados.</p>
+      </div>
+    </div>
+    <div class="kb-slot" data-anchor="skills"></div>
+  </section>
+
+  <section id="projetos">
+    <span data-anchor="hide" style="position:absolute;left:50%;top:50vh;width:10px;height:10px"></span>
+    <span data-anchor="hide" style="position:absolute;left:50%;bottom:50vh;width:10px;height:10px"></span>
+    <div class="pin">
+      <div class="ptop"><span id="pcount">00 / 05</span><span class="pprog"><i id="pprog"></i></span></div>
+      <div class="track" id="track">
+        <div class="pintro">
+          <p class="eyebrow">Projetos</p>
+          <h2 class="big split"><span class="ln">Coisas que</span><span class="ln">construí</span></h2>
+          <p>Cinco projetos, todos resolvendo um problema real. Continue rolando.</p>
+          <span class="arrow mono">role → → →</span>
+        </div>
+
+        <article class="pcard"><div class="pc-in">
+          <div class="pc-vis"><span class="badge">no ar</span><div class="pc-par">
+            <div class="browser"><div class="bb"><i></i><i></i><i></i><em>desempenho-atletas.vercel.app</em></div><img src="img/atletas.jpg" alt="Tela de login do sistema Desempenho de Atletas, com o desenho de um campo de futebol"></div>
+          </div></div>
+          <div class="pc-info">
+            <span class="pnum">01 / 05</span>
+            <h3>Desempenho de Atletas</h3>
+            <p class="psub">Monitoramento físico, técnico, de saúde e psicológico de atletas de futebol</p>
+            <p>Reúne os dados de cada atleta e gera indicadores para comparar jogadores da mesma posição e acompanhar a evolução. Projeto de extensão da Universidade de Vassouras.</p>
+            <ul><li>Login com JWT e 5 perfis de acesso</li><li>Indicadores estatísticos por posição, com gráficos</li><li>Modo visitante: entre sem cadastro, só leitura</li></ul>
+            <div class="tags"><span>React</span><span>TypeScript</span><span>FastAPI</span><span>PostgreSQL</span><span>Docker</span></div>
+            <div class="plinks"><a class="btn solid mag" href="https://desempenho-atletas.vercel.app" target="_blank" rel="noopener">Entrar como visitante ↗</a><span class="btn off">Código privado</span></div>
+          </div>
+        </div></article>
+
+        <article class="pcard"><div class="pc-in">
+          <div class="pc-vis"><span class="badge">em uso</span><div class="pc-par">
+            <div class="tv"><div class="tv-s"><img src="img/tvfacil.jpg" alt="Tela inicial do TV Fácil: saudação, data, temperatura e hora no topo, a TV Rio Sul em destaque e cartões grandes de outros canais"></div><div class="tv-st"></div></div>
+          </div></div>
+          <div class="pc-info">
+            <span class="pnum">02 / 05</span>
+            <h3>TV Fácil</h3>
+            <p class="psub">Launcher Android TV acessível para idosos</p>
+            <p>Feito para a minha avó de 82 anos. Ligou a TV, aparece um menu com cartões grandes dos canais; se ninguém mexer, o canal favorito abre sozinho. Em uso todo dia.</p>
+            <ul><li>Detecta pelo HDMI quando a TV liga</li><li>Abre o canal ao vivo e tenta de novo se travar</li><li>Canais configurados em JSON, sem recompilar</li></ul>
+            <div class="tags"><span>Android</span><span>Java</span><span>Android TV</span><span>Acessibilidade</span></div>
+            <div class="plinks"><a class="btn mag" href="https://github.com/ArthurLacerdaa/tv-facil" target="_blank" rel="noopener">Código ↗</a></div>
+          </div>
+        </div></article>
+
+        <article class="pcard"><div class="pc-in">
+          <div class="pc-vis" role="img" aria-label="Ilustração de uma build publicada pelo bot no fórum do Discord"><span class="badge">no ar</span><div class="pc-par">
+            <div class="dc">
+              <div class="dc-t">AN-94</div>
+              <div class="dc-tags"><span class="ar">Fuzil de Assalto</span><span>Conquista</span><span>S12</span></div>
+              <div class="dc-m"><div class="dc-av">DB</div><div style="flex:1;min-width:0">
+                <span class="dc-n">Delta Builds<em>APP</em></span>
+                <div class="dc-e"><b>Build de longo alcance</b><div class="dc-f"><div><span>Classe</span>Fuzil de Assalto</div><div><span>Modo</span>Conquista</div></div><div class="dc-c">Fuzil de Assalto AN-94-Conquista-XXXXXXXXXXXX</div></div>
+                <div class="dc-b"><span>Copiar</span><span>Dar nome</span><span>Editar</span></div><span class="dc-r">👍 12</span>
+              </div></div>
+            </div>
+          </div><span class="cap-note">ilustração</span></div>
+          <div class="pc-info">
+            <span class="pnum">03 / 05</span>
+            <h3>Bot de Builds · Delta Force</h3>
+            <p class="psub">Bot de Discord que organiza builds de armas da comunidade</p>
+            <p>O jogador cola o código da build e o bot entende sozinho a classe, a arma e o modo, publica no fórum certo e deixa a comunidade votar, buscar e ranquear.</p>
+            <ul><li>Parser tolerante a acentos e apelidos, com testes</li><li>Um tópico por arma, com tags por classe</li><li>Temporada deduzida pela data da mensagem</li></ul>
+            <div class="tags"><span>C#</span><span>.NET 8</span><span>Discord.Net</span><span>EF Core</span><span>xUnit</span></div>
+            <div class="plinks"><a class="btn mag" href="https://github.com/ArthurLacerdaa/delta-builds-bot" target="_blank" rel="noopener">Código ↗</a></div>
+          </div>
+        </div></article>
+
+        <article class="pcard"><div class="pc-in">
+          <div class="pc-vis"><div class="pc-par">
+            <div class="phones">
+              <div class="phone shot"><div class="ph"><img src="img/estudiojr-inicio.jpg" alt="Tela inicial do Estúdio JR: saldo em caixa, meta mensal, receitas, despesas e gráfico de receitas por mês"></div></div>
+              <div class="phone shot"><div class="ph"><img src="img/estudiojr-relatorio.jpg" alt="Relatório do Estúdio JR: receita, despesa e margem, com gráficos de receita contra despesa"></div></div>
+            </div>
+          </div><span class="cap-note">dados fictícios</span></div>
+          <div class="pc-info">
+            <span class="pnum">04 / 05</span>
+            <h3>Estúdio JR Financeiro</h3>
+            <p class="psub">Controle financeiro para uma oficina de pintura e funilaria</p>
+            <p>Feito para um negócio real: registra receitas e despesas e gera relatórios do caixa. Roda no navegador e instala no Android como aplicativo.</p>
+            <ul><li>PWA instalável, funciona sem internet</li><li>Empacotado para Android com Capacitor</li></ul>
+            <div class="tags"><span>JavaScript</span><span>PWA</span><span>Capacitor</span></div>
+            <div class="plinks"><a class="btn mag" href="https://github.com/ArthurLacerdaa/estudio-jr-app" target="_blank" rel="noopener">Código ↗</a></div>
+          </div>
+        </div></article>
+
+        <article class="pcard"><div class="pc-in">
+          <div class="pc-vis"><span class="badge">no ar</span><div class="pc-par">
+            <div class="browser"><div class="bb"><i></i><i></i><i></i><em>analisamega.vercel.app</em></div><img src="img/analisamega-2026.jpg" alt="AnalisaMega: último resultado da Mega-Sena, resumo e volante em mapa de calor"></div>
+          </div></div>
+          <div class="pc-info">
+            <span class="pnum">05 / 05</span>
+            <h3>AnalisaMega</h3>
+            <p class="psub">Estatísticas dos sorteios da Mega-Sena e da Lotofácil</p>
+            <p>Um script em Python baixa os resultados oficiais e calcula as estatísticas; o site mostra o volante em mapa de calor, rankings, atrasos e um gerador de jogos. Tudo se atualiza sozinho todo dia.</p>
+            <ul><li>Quase 7 mil sorteios analisados</li><li>Atualização diária com GitHub Actions</li></ul>
+            <div class="tags"><span>Python</span><span>JavaScript</span><span>GitHub Actions</span><span>Vercel</span></div>
+            <div class="plinks"><a class="btn solid mag" href="https://analisamega.vercel.app" target="_blank" rel="noopener">Ver ao vivo ↗</a><a class="btn mag" href="https://github.com/ArthurLacerdaa/Mega-Analise" target="_blank" rel="noopener">Código ↗</a></div>
+          </div>
+        </div></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contato">
+    <div>
+      <p class="eyebrow">Contato</p>
+      <h2 class="big split"><span class="ln">Vamos</span><span class="ln">conversar?</span></h2>
+      <p class="lead">Quer trocar uma ideia sobre código, um projeto ou só dar um oi? O jeito mais rápido é por e-mail.</p>
+      <a class="mail mag" href="mailto:arthurdiasdelacerda@gmail.com">arthurdiasdelacerda@gmail.com</a>
+      <div class="socials">
+        <a class="btn mag" href="https://www.linkedin.com/in/arthurdlacerda/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+        <a class="btn mag" href="https://github.com/ArthurLacerdaa" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.3v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"/></svg></a>
+      </div>
+    </div>
+    <div class="kb-slot" data-anchor="contato"></div>
+  </section>
+</main>
+
+<footer><span>© 2026 Arthur Lacerda</span><span>feito à mão, tecla por tecla</span></footer>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (fine) document.documentElement.classList.add('fine');
+  if (!fine) $('#hint').textContent = '(toque nas teclas)';
+
+  /* ---------- títulos: letras que sobem ---------- */
+  $$('.split').forEach(el => {
+    let i = 0;
+    el.querySelectorAll('.ln').forEach(ln => {
+      const walk = node => [...node.childNodes].forEach(n => {
+        if (n.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          [...n.textContent].forEach(ch => {
+            const s = document.createElement('span');
+            s.className = 'c'; s.textContent = ch === ' ' ? ' ' : ch;
+            s.style.transitionDelay = (i++ * 28) + 'ms';
+            frag.appendChild(s);
+          });
+          n.replaceWith(frag);
+        } else walk(n);
+      });
+      walk(ln);
+    });
+  });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .25 });
+  $$('.split').forEach(el => io.observe(el));
+
+  /* ---------- texto que acende palavra por palavra ---------- */
+  const lu = $('#lightup');
+  lu.innerHTML = lu.innerHTML.replace(/<em>(.*?)<\/em>|([^<\s]+)/g, (m, em, w) =>
+    em ? em.split(/\s+/).map(x => `<span class="w hl">${x}</span>`).join(' ') : `<span class="w">${w}</span>`);
+  const words = [...lu.querySelectorAll('.w')];
+
+  /* ---------- teclado 3D ---------- */
+  const SKILLS = [
+    ['Python', 'Py', '#3d7ee0', 'Meu canivete suíço: API, script e análise de dados.'],
+    ['FastAPI', 'API', '#109b8a', 'APIs rápidas, tipadas e já com documentação de brinde.'],
+    ['Django', 'dj', '#1f7a4d', 'Quando o projeto precisa de painel admin pra ontem.'],
+    ['C#', 'C#', '#8b45d6', 'O bot do Delta Force roda nele, 24 horas por dia.'],
+    ['.NET', '.NET', '#5b3fd0', 'Meu dia a dia no estágio: .NET e WPF rodando dentro do Petrel.'],
+    ['Java', 'Jv', '#e5483b', 'Onde a orientação a objetos e os padrões de projeto entraram na veia.'],
+    ['TypeScript', 'TS', '#2f6fd8', 'JavaScript, só que com cinto de segurança.'],
+    ['JavaScript', 'JS', '#d9980c', 'Fazendo o navegador obedecer desde 1995.'],
+    ['React', '⚛', '#1fb2c9', 'Telas que reagem, inclusive as do sistema de atletas.'],
+    ['Flutter', 'Fl', '#33a6e8', 'Um código só, Android e iOS.'],
+    ['Android', 'And', '#3fae55', 'Até a TV da minha avó roda código meu.'],
+    ['PostgreSQL', 'PG', '#3a5f94', 'Dados guardados com carinho e integridade referencial.'],
+    ['SQLite', 'SQL', '#4f86a8', 'Banco de bolso: cabe em qualquer lugar.'],
+    ['Docker', 'Dk', '#2496ed', 'Funciona na minha máquina. E na sua também.'],
+    ['Git', 'Git', '#f05033', 'Ctrl+Z com histórico completo.'],
+    ['GitHub Actions', 'CI', '#2a2a2a', 'Os testes rodam sozinhos a cada Pull Request.'],
+    ['GitHub', 'GH', '#3b3f46', 'Onde mora todo o meu código (e alguns commits às 3 da manhã).'],
+    ['HTML5', 'H', '#e44d26', 'O esqueleto de tudo que aparece na tela.'],
+    ['CSS3', 'C', '#2f6bd6', 'Animação, layout e pixel no lugar certo.'],
+    ['Node.js', 'N', '#3c873a', 'JavaScript fora do navegador, rodando o build de tudo.'],
+    ['Dart', 'D', '#0f8fbf', 'A linguagem por trás do Flutter.'],
+    ['SQLAlchemy', 'SA', '#b5402f', 'Banco de dados em Python sem escrever SQL na mão.'],
+    ['Pytest', 'PT', '#0b8fb0', 'Se não tem teste, não está pronto.'],
+    ['Vercel', 'V', '#1b1b1b', 'Deploy em segundos: os projetos no ar moram aqui.']
+  ];
+  // logos: Devicon (licença MIT), salvos em img/logos
+  const LOGO = { 'Python': 'python', 'FastAPI': 'fastapi', 'Django': 'django', 'C#': 'csharp', '.NET': 'dotnetcore', 'Java': 'java',
+    'TypeScript': 'typescript', 'JavaScript': 'javascript', 'React': 'react', 'Flutter': 'flutter', 'Android': 'android',
+    'PostgreSQL': 'postgresql', 'SQLite': 'sqlite', 'Docker': 'docker', 'Git': 'git', 'GitHub Actions': 'githubactions', 'GitHub': 'github', 'HTML5': 'html5', 'CSS3': 'css3', 'Node.js': 'nodejs', 'Dart': 'dart', 'SQLAlchemy': 'sqlalchemy', 'Pytest': 'pytest', 'Vercel': 'vercel' };
+  const shade = (hex, f) => {
+    const n = parseInt(hex.slice(1), 16), c = [n >> 16, n >> 8 & 255, n & 255].map(v => Math.round(clamp(v * f, 0, 255)));
+    return '#' + c.map(v => v.toString(16).padStart(2, '0')).join('');
+  };
+  const board = $('#board');
+  SKILLS.forEach(([name, label, col], i) => {
+    const k = document.createElement('button');
+    k.className = 'key'; k.type = 'button'; k.dataset.i = i; k.setAttribute('aria-label', name);
+    k.style.setProperty('--c', col); k.style.setProperty('--c2', shade(col, 1.35)); k.style.setProperty('--d', shade(col, .45));
+    k.innerHTML = [0, 1, 2, 3, 4].map(j => `<i class="l" style="--i:${j}"></i>`).join('') + `<span class="cap"><img src="img/logos/${LOGO[name]}.svg" alt=""></span>`;
+    board.appendChild(k);
+  });
+  const keys = [...board.children];
+  const out = $('#skillOut'), skName = $('#skName'), skQuip = $('#skQuip');
+  let lastHuman = 0, shown = 0;
+  function show(i) {
+    if (i === shown) return; shown = i;
+    skName.textContent = SKILLS[i][0]; skQuip.textContent = SKILLS[i][3];
+    out.classList.remove('swap'); void out.offsetWidth; out.classList.add('swap');
+  }
+  const tap = (k, ms = 160) => { k.classList.add('down'); setTimeout(() => k.classList.remove('down'), ms); };
+  keys.forEach(k => {
+    k.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse') return; lastHuman = Date.now(); k.classList.add('down'); show(+k.dataset.i); setRing(true); });
+    k.addEventListener('pointerleave', e => { if (e.pointerType !== 'mouse') return; k.classList.remove('down'); setRing(false); });
+    k.addEventListener('click', () => { lastHuman = Date.now(); tap(k, 220); show(+k.dataset.i); });
+  });
+  addEventListener('keydown', e => {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.key.length !== 1) return;
+    const ch = e.key.toLowerCase();
+    const list = keys.filter(k => SKILLS[k.dataset.i][0].toLowerCase().replace('.', '')[0] === ch);
+    const k = list.length ? list[(list.indexOf(keys[shown]) + 1) % list.length] : keys[Math.floor(Math.random() * keys.length)];
+    lastHuman = Date.now(); tap(k, 180); show(+k.dataset.i);
+  });
+  // "digitando sozinho" quando ninguém mexe
+  setInterval(() => {
+    if (reduce || Date.now() - lastHuman < 3500 || kbOpacity < .5) return;
+    const k = keys[Math.floor(Math.random() * keys.length)];
+    tap(k, 150);
+    if (kbMode === 'skills') show(+k.dataset.i);
+  }, 1100);
+
+  /* estados do teclado em cada âncora */
+  // s = escala relativa ao espaço reservado (kb-slot); o teclado nunca passa do tamanho do slot
+  const STATES = {
+    hide:    { s: .6, rx: 70, ry: 0, rz: -40, o: 0 },
+    skills:  { s: 1,  rx: 54, ry: 0, rz: -36, o: 1 },
+    contato: { s: .9, rx: 50, ry: 0, rz: 30,  o: 1 }
+  };
+  const kb = $('#kb'), tilt = $('#kb .tilt');
+  const anchors = $$('[data-anchor]');
+  let kbOpacity = 0, kbMode = 'hide';
+  // tamanho visual do teclado deitado: ~660 x 420 px na escala 1
+  const fit = (w, h, m) => m === 'hide' ? .6 : clamp(Math.min(w / 660, h / 420), .45, 1.45);
+
+  /* ---------- cursor + lente ---------- */
+  const cur = $('#cur'), ring = $('#ring');
+  let mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my;
+  addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; }, { passive: true });
+  function setRing(on) { ring.classList.toggle('hot', on); }
+  $$('a,button,.btn').forEach(el => {
+    if (el.classList.contains('key')) return;
+    el.addEventListener('pointerenter', () => setRing(true));
+    el.addEventListener('pointerleave', () => setRing(false));
+  });
+  const hero = $('#hero'), alt = $('#alt'), lensRing = $('#lensRing');
+  let lr = 0;
+
+  /* ---------- botões magnéticos ---------- */
+  if (fine) $$('.mag').forEach(el => {
+    el.addEventListener('pointermove', e => {
+      const r = el.getBoundingClientRect();
+      el.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .28}px,${(e.clientY - r.top - r.height / 2) * .38}px)`;
+    });
+    el.addEventListener('pointerleave', () => { el.style.transition = 'transform .5s cubic-bezier(.2,.9,.2,1)'; el.style.transform = ''; setTimeout(() => el.style.transition = '', 500); });
+  });
+
+  /* ---------- projetos: rolagem lateral, parallax e inclinação ---------- */
+  const proj = $('#projetos'), track = $('#track'), cards = $$('.pcard'), pprog = $('#pprog'), pcount = $('#pcount');
+  let dist = 0;
+  function sizeProjects() {
+    dist = Math.max(0, track.scrollWidth - innerWidth);
+    proj.style.height = (innerHeight + dist) + 'px';
+  }
+  if (fine) cards.forEach(c => {
+    const inn = c.firstElementChild;
+    c.addEventListener('pointermove', e => {
+      const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      inn.style.transform = `rotateY(${x * 9}deg) rotateX(${-y * 9}deg)`;
+    });
+    c.addEventListener('pointerleave', () => { inn.style.transform = ''; });
+  });
+
+  /* ---------- loop principal ---------- */
+  const navLinks = $$('nav li a');
+  function frame(t) {
+    const vh = innerHeight, vw = innerWidth;
+    const doc = document.documentElement;
+    $('#bar').style.transform = `scaleX(${clamp(scrollY / (doc.scrollHeight - vh))})`;
+
+    // cursor
+    rx = lerp(rx, mx, .18); ry = lerp(ry, my, .18);
+    cur.style.transform = `translate(${mx}px,${my}px)`;
+    ring.style.transform = `translate(${rx}px,${ry}px)`;
+
+    // lente
+    const lb = hero.getBoundingClientRect();
+    let lx, ly, target;
+    if (fine) {
+      lx = mx - lb.left; ly = my - lb.top;
+      const inside = my > lb.top && my < lb.bottom;
+      target = inside ? clamp(vw * .11, 110, 190) : 0;
+      cur.classList.toggle('hide', lr > 20); ring.classList.toggle('hide', lr > 20);
+    } else {
+      const tt = reduce ? 0 : t;
+      lx = lb.width * (.5 + .3 * Math.sin(tt / 1900)); ly = lb.height * (.62 + .2 * Math.sin(tt / 1300 + 1));
+      target = lb.bottom > 0 ? 82 : 0;
+    }
+    lr = lerp(lr, target, .14);
+    alt.style.clipPath = `circle(${lr.toFixed(1)}px at ${lx.toFixed(1)}px ${ly.toFixed(1)}px)`;
+    lensRing.style.width = lensRing.style.height = (lr * 2).toFixed(1) + 'px';
+    lensRing.style.transform = `translate(${(lx - lr).toFixed(1)}px,${(ly - lr).toFixed(1)}px)`;
+    lensRing.style.opacity = lr > 4 ? 1 : 0;
+
+    // teclado viajando entre âncoras
+    const pts = anchors.map(a => { const r = a.getBoundingClientRect(), m = a.dataset.anchor; return { x: r.left + r.width / 2, y: r.top + r.height / 2, st: { ...STATES[m], s: STATES[m].s * fit(r.width, r.height, m) }, m }; });
+    let i = 0;
+    while (i < pts.length - 1 && pts[i + 1].y <= vh / 2) i++;
+    const A = pts[i], B = pts[Math.min(i + 1, pts.length - 1)];
+    const k = A === B ? 0 : ease(clamp((vh / 2 - A.y) / (B.y - A.y)));
+    const st = {}; for (const p in A.st) st[p] = lerp(A.st[p], B.st[p], k);
+    let x = lerp(A.x, B.x, k), y = lerp(A.y, B.y, k);
+    kbMode = k < .5 ? A.m : B.m;
+    if (!reduce) y += Math.sin(t / 900) * 6;
+    const px = fine ? (mx / vw - .5) : 0, py = fine ? (my / vh - .5) : 0;
+    kb.style.transform = `translate(${x}px,${y}px) translate(-50%,-50%) scale(${st.s})`;
+    tilt.style.transform = `rotateX(${st.rx - py * 10}deg) rotateY(${st.ry + px * 12}deg) rotateZ(${st.rz}deg)`;
+    kbOpacity = st.o; kb.style.opacity = st.o.toFixed(3);
+    kb.style.pointerEvents = st.o > .6 ? 'auto' : 'none';
+
+    // texto que acende
+    const r = lu.getBoundingClientRect();
+    const p = clamp((vh * .82 - r.top) / (r.height + vh * .3));
+    const n = Math.round(p * words.length);
+    words.forEach((w, j) => w.classList.toggle('on', j < n));
+
+    // projetos
+    const pr = proj.getBoundingClientRect();
+    const pp = clamp(-pr.top / Math.max(1, pr.height - vh));
+    track.style.transform = `translateX(${-pp * dist}px)`;
+    pprog.style.transform = `scaleX(${pp})`;
+    let best = 0, bd = 1e9;
+    cards.forEach((c, j) => {
+      const cr = c.getBoundingClientRect(), d = (cr.left + cr.width / 2 - vw / 2) / vw;
+      if (Math.abs(d) < bd) { bd = Math.abs(d); best = j + 1; }
+      const par = c.querySelector('.pc-par');
+      par.style.transform = `translateX(${d * -90}px) scale(${1 + Math.min(Math.abs(d), 1) * .22})`;
+      c.style.transform = `rotateY(${clamp(d, -1, 1) * -12}deg)`;
+    });
+    pcount.textContent = String(bd < .6 ? best : 0).padStart(2, '0') + ' / 05';
+
+    // link ativo do menu
+    navLinks.forEach(a => { const s = $(a.getAttribute('href')).getBoundingClientRect(); a.classList.toggle('on', s.top < vh / 2 && s.bottom > vh / 2); });
+
+    requestAnimationFrame(frame);
+  }
+
+  sizeProjects();
+  addEventListener('resize', sizeProjects);
+  addEventListener('load', sizeProjects);
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
