@@ -211,6 +211,8 @@ nav li a:hover,nav li a.on{color:var(--cream)}
 .phones{display:flex;gap:22px;align-items:center}
 .phones .phone:last-child{transform:translateY(26px)}
 .phone.shot .ph{padding:0;background:#000}
+.paper{width:230px;aspect-ratio:210/297;background:#fff;border-radius:6px;overflow:hidden;box-shadow:0 30px 70px -25px #000;transform:translateY(26px)}
+.paper img{width:100%;height:100%;object-fit:cover;display:block}
 .phone.shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
 .ph{height:100%;border-radius:26px;background:#f4f1ec;color:#1c1a17;padding:26px 14px 14px;display:flex;flex-direction:column;gap:10px;font-size:.7rem;overflow:hidden}
 .ph-h{font-weight:800;font-size:.95rem}
@@ -284,6 +286,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;paddin
   .pc-info p{font-size:.92rem}
   .pc-info .plinks{margin-top:8px}
   .phone{width:130px}
+  .paper{width:128px}
   .tv{max-width:330px}
   .dc{max-width:330px;padding:12px;font-size:.7rem}
   .dc-c{display:none}
@@ -443,16 +446,16 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;paddin
         <article class="pcard"><div class="pc-in">
           <div class="pc-vis"><div class="pc-par">
             <div class="phones">
-              <div class="phone shot"><div class="ph"><img src="img/estudiojr-v2-inicio.jpg" alt="Tela inicial do Estúdio JR: lucro do mês, meta e quanto falta receber de cada cliente"></div></div>
-              <div class="phone shot"><div class="ph"><img src="img/estudiojr-v2-resumo.jpg" alt="Resumo do mês no Estúdio JR: frases automáticas sobre entradas, gastos e atrasos"></div></div>
+              <div class="phone shot"><div class="ph"><img src="img/estudiojr-v23-inicio.jpg" alt="Tela inicial do Estúdio JR: lucro do mês, meta e quanto falta receber de cada cliente"></div></div>
+              <div class="paper"><img src="img/estudiojr-orcamento.jpg" alt="Orçamento em PDF gerado pelo Estúdio JR, em papel timbrado com logo, itens, total por extenso e assinaturas"></div>
             </div>
           </div><span class="cap-note">dados fictícios</span></div>
           <div class="pc-info">
             <span class="pnum">04 / 05</span>
             <h3>Estúdio JR</h3>
             <p class="psub">App de gestão para uma oficina de pintura e funilaria</p>
-            <p>Feito para um negócio real e usado no dia a dia. Cada carro vira um serviço com fotos, valor, pagamentos e lucro. Mostra quem ainda deve, resume o mês e gera orçamento e recibo em PDF para mandar ao cliente.</p>
-            <ul><li>Orçamento e recibo em PDF com a logo da oficina</li><li>Funciona sem internet, instalado no Android com Capacitor</li></ul>
+            <p>Feito para um negócio real e usado no dia a dia. Cada carro vira um serviço com placa, fotos de antes e depois, prazo, pagamentos e lucro. Mostra quem ainda deve, avisa o cliente no WhatsApp e gera orçamento e recibo em PDF.</p>
+            <ul><li>PDF em papel timbrado, com valor por extenso e assinatura da oficina</li><li>Funciona sem internet e faz cópia de segurança sozinho</li><li>APK assinado para Android, revisado em várias rodadas</li></ul>
             <div class="tags"><span>React</span><span>Capacitor</span><span>PWA</span></div>
             <div class="plinks"><a class="btn mag" href="https://github.com/ArthurLacerdaa/estudio-jr-app" target="_blank" rel="noopener">Código ↗</a></div>
           </div>
