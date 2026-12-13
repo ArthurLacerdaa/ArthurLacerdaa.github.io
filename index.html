@@ -131,11 +131,11 @@ nav li a:hover,nav li a.on{color:var(--cream)}
 .bio h3{font-family:var(--display);font-weight:400;font-size:clamp(1.6rem,2.2vw,2rem);line-height:1.1;text-transform:uppercase}
 .bio p{color:#b3ab9e;font-size:1.05rem;margin-top:14px;line-height:1.65}
 .bio strong{color:var(--cream);font-weight:600}
-.facts{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px;margin-top:10vh;max-width:1200px;border-top:1px solid var(--line);padding-top:34px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:10vh;max-width:1200px;border-top:1px solid var(--line);padding-top:34px}
 .facts b{display:block;font-family:var(--display);font-size:clamp(2.6rem,5vw,4.4rem);line-height:1;color:var(--cream);font-weight:400}
 .facts span{color:var(--muted);font-size:.95rem}
-.facts .premio b{color:var(--acc);white-space:nowrap}
-.facts .premio span{color:var(--cream)}
+.lk{color:var(--cream);font-weight:600;text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:2px;text-underline-offset:4px}
+.lk:hover{color:var(--acc)}
 
 /* STACK */
 #stack{min-height:115vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:5vw;align-items:center;padding:10vh 6vw;position:relative}
@@ -311,8 +311,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;paddin
   .touch-hint::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--acc);animation:pulse 2s infinite}
   .touch-hint.gone{opacity:0}
   #sobre{padding:14vh 22px 12vh}
-  .facts{grid-template-columns:repeat(3,1fr);gap:26px 20px}
-  .facts .premio{grid-column:1/-1}
+  .facts{grid-template-columns:1fr 1fr;gap:20px}
   .bio{grid-template-columns:1fr;gap:34px;margin-top:8vh}
   #stack{grid-template-columns:1fr;padding:12vh 22px 8vh;min-height:auto}
   #stack .kb-slot{height:470px;order:2}
@@ -399,13 +398,13 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;paddin
     <p class="eyebrow">Sobre mim</p>
     <p class="lightup" id="lightup">Sou estudante de Engenharia de Software e estagiário na DeepSoft, onde participo da construção de <em>software científico</em> para óleo e gás. Gosto de resolver problemas reais, dos desafios da indústria às necessidades do cotidiano, e essa curiosidade não termina no expediente. É assim que surgem meus projetos pessoais: um sistema para uma <em>comissão técnica</em> comparar atletas, um app que controla o caixa de uma <em>oficina</em> e uma TV que a <em>minha avó de 82 anos</em> usa sozinha todo dia. Acredito que a boa engenharia começa por entender o problema e termina quando a solução faz diferença na vida de alguém.</p>
     <div class="bio">
-      <div><h3>Onde trabalho</h3><p>Desde setembro de 2026 sou estagiário de desenvolvimento na <strong>DeepSoft</strong>, remoto. No dia a dia: C#, .NET e WPF em plugins para o Petrel, com testes, documentação técnica e Azure DevOps. O time em que trabalho recebeu o <strong>Prêmio ANP de Inovação Tecnológica de 2026</strong>.</p></div>
+      <div><h3>Onde trabalho</h3><p>Desde setembro de 2026 sou estagiário de desenvolvimento na <strong>DeepSoft</strong>, remoto. No dia a dia: C#, .NET e WPF em plugins para o Petrel, com testes, documentação técnica e Azure DevOps. Fiz parte da equipe do projeto que recebeu o <a class="lk" href="https://www.linkedin.com/posts/juniorpilato_praeamioanp-inovaaexaeto-flow2seis-ugcPost-7534633948245749761-npNY/" target="_blank" rel="noopener">Prêmio ANP de Inovação Tecnológica de 2026&nbsp;↗</a>.</p></div>
       <div><h3>O que eu faço</h3><p>Nos meus projetos, o forte é o <strong>backend</strong>: Python com FastAPI e Django, C# com .NET, APIs REST e modelagem de banco. No front, React, JavaScript e CSS responsivo. Quando precisa ir para o celular, PWA com Capacitor ou Android em Java.</p></div>
       <div><h3>De onde venho</h3><p>Curso Engenharia de Software na <strong>Universidade de Vassouras</strong> desde 2024, no interior do Rio. Tenho inglês avançado, com o certificado <strong>Cambridge B2 First</strong>, então documentação em inglês não me assusta.</p></div>
     </div>
     <div class="facts">
-      <div class="premio"><b>ANP 2026</b><span>Prêmio de Inovação Tecnológica, recebido pelo time em que trabalho</span></div>
       <div><b>5</b><span>projetos em uso ou no ar</span></div>
+      <div><b>24</b><span>tecnologias no teclado aí embaixo</span></div>
       <div><b>B2</b><span>inglês com certificado Cambridge</span></div>
       <div><b>1</b><span>avó satisfeita com a TV</span></div>
     </div>
