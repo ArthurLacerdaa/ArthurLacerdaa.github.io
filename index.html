@@ -6,7 +6,16 @@
 <title>Arthur Lacerda · Desenvolvedor Full Stack</title>
 <meta name="description" content="Portfólio de Arthur Lacerda, estudante de Engenharia de Software, estagiário na DeepSoft e desenvolvedor full stack: backend em Python e Django, web, mobile, bots e Android TV feitos para problemas reais.">
 <meta property="og:title" content="Arthur Lacerda · Desenvolvedor Full Stack">
-<meta property="og:description" content="Código que gente de verdade usa.">
+<meta property="og:description" content="Estudante de Engenharia de Software e estagiário na DeepSoft. Conheça meus projetos.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://arthurlacerdaa.github.io/">
+<meta property="og:image" content="https://arthurlacerdaa.github.io/img/previa.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Foto de Arthur Lacerda com a frase: Código que gente de verdade usa.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#111111">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23e9e0d0'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial Black,Arial' font-weight='900' font-size='26' fill='%23111'%3EAL%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -115,7 +124,10 @@ nav li a:hover,nav li a.on{color:var(--cream)}
 .lightup .w.on{color:var(--cream)}
 .lightup .w.hl.on{color:var(--acc)}
 .bio{display:grid;grid-template-columns:repeat(3,1fr);gap:4vw;margin-top:10vh;max-width:1200px}
-.bio p:not(.eyebrow){color:var(--muted);font-size:1.05rem;margin-top:14px;line-height:1.65}
+.bio>div{border-top:1px solid var(--dim);padding-top:22px}
+.bio h3{font-family:var(--display);font-weight:400;font-size:clamp(1.6rem,2.2vw,2rem);line-height:1.1;text-transform:uppercase}
+.bio p{color:#b3ab9e;font-size:1.05rem;margin-top:14px;line-height:1.65}
+.bio strong{color:var(--cream);font-weight:600}
 .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:10vh;max-width:1200px;border-top:1px solid var(--line);padding-top:34px}
 .facts b{display:block;font-family:var(--display);font-size:clamp(2.6rem,5vw,4.4rem);line-height:1;color:var(--cream);font-weight:400}
 .facts span{color:var(--muted);font-size:.95rem}
@@ -349,12 +361,13 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;paddin
 
   <section id="sobre">
     <span data-anchor="hide" style="position:absolute;right:0;top:40%;width:10px;height:10px"></span>
+    <span data-anchor="hide" style="position:absolute;right:0;bottom:16vh;width:10px;height:10px"></span>
     <p class="eyebrow">Sobre mim</p>
-    <p class="lightup" id="lightup">Sou estudante de Engenharia de Software e estagiário na DeepSoft, onde participo da construção de software científico para óleo e gás. Gosto de resolver <em>problemas reais</em>, dos desafios da indústria às necessidades do cotidiano, e essa curiosidade não termina no expediente. É assim que surgem meus projetos pessoais: um sistema para uma comissão técnica comparar atletas, um app que controla o caixa de uma oficina e uma TV que a <em>minha avó de 82 anos</em> usa sozinha todo dia. Acredito que a boa engenharia começa por entender o problema e termina quando a solução faz diferença na vida de alguém.</p>
+    <p class="lightup" id="lightup">Sou estudante de Engenharia de Software e estagiário na DeepSoft, onde participo da construção de <em>software científico</em> para óleo e gás. Gosto de resolver problemas reais, dos desafios da indústria às necessidades do cotidiano, e essa curiosidade não termina no expediente. É assim que surgem meus projetos pessoais: um sistema para uma <em>comissão técnica</em> comparar atletas, um app que controla o caixa de uma <em>oficina</em> e uma TV que a <em>minha avó de 82 anos</em> usa sozinha todo dia. Acredito que a boa engenharia começa por entender o problema e termina quando a solução faz diferença na vida de alguém.</p>
     <div class="bio">
-      <div><p class="eyebrow">Onde trabalho</p><p>Desde setembro de 2026 sou estagiário de desenvolvimento na DeepSoft, remoto. No dia a dia: C#, .NET e WPF em plugins para o Petrel, com testes, documentação técnica e Azure DevOps. O time em que trabalho recebeu o Prêmio ANP de Inovação Tecnológica de 2026.</p></div>
-      <div><p class="eyebrow">O que eu faço</p><p>Nos meus projetos, o forte é o backend: Python, Django e Flask, APIs REST, modelagem de banco e CRUD bem feito. No front, JavaScript, HTML e CSS responsivo. Quando precisa ir para o celular, PWA com Capacitor ou Flutter.</p></div>
-      <div><p class="eyebrow">De onde venho</p><p>Curso Engenharia de Software na Universidade de Vassouras desde 2024, no interior do Rio. Tenho inglês avançado, com o certificado Cambridge B2 First, então documentação em inglês não me assusta.</p></div>
+      <div><h3>Onde trabalho</h3><p>Desde setembro de 2026 sou estagiário de desenvolvimento na <strong>DeepSoft</strong>, remoto. No dia a dia: C#, .NET e WPF em plugins para o Petrel, com testes, documentação técnica e Azure DevOps. O time em que trabalho recebeu o <strong>Prêmio ANP de Inovação Tecnológica de 2026</strong>.</p></div>
+      <div><h3>O que eu faço</h3><p>Nos meus projetos, o forte é o <strong>backend</strong>: Python, Django e Flask, APIs REST, modelagem de banco e CRUD bem feito. No front, JavaScript, HTML e CSS responsivo. Quando precisa ir para o celular, PWA com Capacitor ou Flutter.</p></div>
+      <div><h3>De onde venho</h3><p>Curso Engenharia de Software na <strong>Universidade de Vassouras</strong> desde 2024, no interior do Rio. Tenho inglês avançado, com o certificado <strong>Cambridge B2 First</strong>, então documentação em inglês não me assusta.</p></div>
     </div>
     <div class="facts">
       <div><b>5</b><span>projetos em uso ou no ar</span></div>
