@@ -34,7 +34,7 @@
 html{-webkit-text-size-adjust:100%;overflow-x:clip}
 body{background:var(--bg);color:var(--cream);font-family:var(--body);line-height:1.55;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
-img{display:block;max-width:100%}
+img{display:block;max-width:100%;height:auto}
 button{font:inherit;color:inherit}
 ::selection{background:var(--acc);color:var(--ink)}
 .fine, .fine *{cursor:none!important}
@@ -46,6 +46,8 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:90;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   animation:grain 1s steps(4) infinite}
 @keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(0,0)}}
+
+@media (hover:none){body::after{animation:none;inset:0}.badge::before,.touch-hint::before,.hside.r::before,.scroll-cue i::after{animation:none!important}}
 
 /* cursor */
 #cur,#ring{position:fixed;left:0;top:0;pointer-events:none;z-index:100;border-radius:50%;display:none}
@@ -88,7 +90,8 @@ nav li a:hover,nav li a.on{color:var(--cream)}
 .htxt{font-family:var(--display);font-weight:400;font-size:clamp(3.4rem,8.6vw,9.4rem);line-height:.9;text-transform:uppercase;letter-spacing:.005em;text-shadow:0 6px 40px rgba(0,0,0,.55)}
 .htxt .acc{color:var(--acc)}
 .alt .htxt{color:var(--acc)}
-.alt .hmeta{visibility:hidden}
+.alt .hmeta{opacity:1;text-shadow:0 0 5px #000,0 0 10px #000,0 1px 2px #000}
+.alt .htxt .ln{padding-bottom:.04em} /* mesma altura do título de baixo, para o nome alinhar dentro da lente */
 .htxt .ln{display:block;white-space:nowrap;padding-top:.14em;margin-top:-.14em}
 .split.htxt .ln{overflow:hidden}
 #lensRing{position:absolute;left:0;top:0;border-radius:50%;border:1.5px solid var(--acc);pointer-events:none;z-index:4;box-shadow:0 0 40px rgba(45,226,199,.35),inset 0 0 30px rgba(45,226,199,.18)}
@@ -128,9 +131,11 @@ nav li a:hover,nav li a.on{color:var(--cream)}
 .bio h3{font-family:var(--display);font-weight:400;font-size:clamp(1.6rem,2.2vw,2rem);line-height:1.1;text-transform:uppercase}
 .bio p{color:#b3ab9e;font-size:1.05rem;margin-top:14px;line-height:1.65}
 .bio strong{color:var(--cream);font-weight:600}
-.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:10vh;max-width:1200px;border-top:1px solid var(--line);padding-top:34px}
+.facts{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px;margin-top:10vh;max-width:1200px;border-top:1px solid var(--line);padding-top:34px}
 .facts b{display:block;font-family:var(--display);font-size:clamp(2.6rem,5vw,4.4rem);line-height:1;color:var(--cream);font-weight:400}
 .facts span{color:var(--muted);font-size:.95rem}
+.facts .premio b{color:var(--acc);white-space:nowrap}
+.facts .premio span{color:var(--cream)}
 
 /* STACK */
 #stack{min-height:115vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:5vw;align-items:center;padding:10vh 6vw;position:relative}
@@ -147,28 +152,57 @@ nav li a:hover,nav li a.on{color:var(--cream)}
 /* PROJETOS (rolagem lateral) */
 #projetos{position:relative}
 .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
-.ptop{position:absolute;top:30px;left:6vw;right:6vw;display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:.74rem;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;padding-left:64px}
-.pprog{width:160px;height:2px;background:var(--line);position:relative;overflow:hidden}
-.pprog i{position:absolute;inset:0;background:var(--acc);transform-origin:0 50%;transform:scaleX(0)}
+.ptop{position:absolute;z-index:2;top:26px;left:calc(6vw + 64px);display:flex;gap:6px;font-family:var(--mono);font-size:.74rem;letter-spacing:.12em}
+.ptop button{min-width:44px;min-height:36px;border:0;border-bottom:2px solid var(--line);background:none;color:var(--muted);transition:color .2s,border-color .2s}
+.ptop button:hover{color:var(--cream)}
+.ptop button[aria-current]{color:var(--cream);border-color:var(--acc)}
 .track{display:flex;align-items:center;gap:5vw;padding:0 8vw;will-change:transform;width:max-content}
 .pintro{width:min(46vw,560px);flex-shrink:0}
 .pintro p{color:var(--muted);margin-top:22px;max-width:380px;font-size:1.05rem}
 .pintro .arrow{font-family:var(--mono);color:var(--acc);margin-top:28px;display:inline-flex;gap:10px;align-items:center}
-.pcard{width:min(80vw,1040px);height:min(72vh,620px);flex-shrink:0;perspective:1400px}
+.pcard{width:min(80vw,1040px);height:min(72vh,660px);flex-shrink:0;perspective:1400px}
 .pc-in{height:100%;display:grid;grid-template-columns:1.12fr 1fr;background:var(--card);border:1px solid var(--line);border-radius:26px;overflow:hidden;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.2,1);will-change:transform}
+@media (min-width:901px) and (max-height:820px){
+  .pcard{height:min(80vh,620px);margin-top:30px}
+  .pc-in{grid-template-columns:1fr 1.12fr}
+  .pc-par{padding:22px}
+  .phones .phone{width:196px}
+  .phones .paper{width:206px}
+  .pc-info{padding:24px 30px 22px}
+  .pc-info h3{font-size:clamp(1.7rem,2.5vw,2.3rem);margin:8px 0 6px}
+  .psub{font-size:.88rem;margin-bottom:10px}
+  .hist{margin-bottom:8px}
+  .hist dt{font-size:.62rem;margin-bottom:1px}
+  .hist dd{font-size:.86rem;line-height:1.42;margin-bottom:8px}
+  .tags{margin-bottom:12px}
+  .plinks .btn{padding:10px 18px}
+}
+@media (min-width:901px) and (max-height:700px){
+  .pcard{height:calc(100vh - 92px);margin-top:44px}
+  .pc-in{grid-template-columns:1fr 1.3fr}
+  .ptop{top:14px}
+  .phones .phone{width:168px}
+  .phones .paper{width:178px}
+  .pc-info{padding:18px 26px 16px}
+  .pc-info h3{font-size:1.7rem;margin:4px 0}
+  .psub{margin-bottom:8px}
+  .hist dd{font-size:.83rem;margin-bottom:6px}
+  .tags{margin-bottom:10px}
+}
 .pc-vis{position:relative;overflow:hidden;background:radial-gradient(110% 90% at 70% 10%,#2a2520,#141312 70%);display:flex;align-items:center;justify-content:center}
 .pc-par{width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:34px;will-change:transform}
 .pc-info{padding:40px 38px;display:flex;flex-direction:column;overflow:auto}
 .pnum{font-family:var(--mono);font-size:.75rem;color:var(--muted);letter-spacing:.18em}
 .pc-info h3{font-family:var(--display);font-weight:400;font-size:clamp(2rem,3.3vw,3.1rem);line-height:.95;text-transform:uppercase;margin:12px 0 10px}
 .psub{color:var(--acc);font-weight:600;font-size:.95rem;margin-bottom:14px}
-.pc-info p{color:var(--muted);font-size:.95rem;margin-bottom:12px}
-.pc-info ul{list-style:none;margin-bottom:16px}
-.pc-info li{color:#b5ad9f;font-size:.88rem;padding-left:16px;position:relative;margin-bottom:5px}
-.pc-info li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--acc)}
+.hist{margin-bottom:16px}
+.hist dt{font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.hist dd{color:#c9c1b4;font-size:.93rem;line-height:1.5;margin-bottom:12px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px}
 .tags span{font-family:var(--mono);font-size:.68rem;padding:4px 9px;border:1px solid var(--line);border-radius:999px;color:var(--muted)}
 .plinks{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap}
+/* se o texto não couber, os botões continuam à vista */
+@media (min-width:901px){.pc-info .plinks{position:sticky;bottom:0;background:var(--card);padding-top:8px}}
 .btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:.88rem;padding:12px 20px;border-radius:999px;border:1px solid var(--dim);transition:background .25s,color .25s,border-color .25s;will-change:transform}
 .btn:hover{border-color:var(--cream)}
 .btn.solid{background:var(--acc);border-color:var(--acc);color:#111}
@@ -277,7 +311,8 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;paddin
   .touch-hint::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--acc);animation:pulse 2s infinite}
   .touch-hint.gone{opacity:0}
   #sobre{padding:14vh 22px 12vh}
-  .facts{grid-template-columns:1fr 1fr;gap:20px}
+  .facts{grid-template-columns:repeat(3,1fr);gap:26px 20px}
+  .facts .premio{grid-column:1/-1}
   .bio{grid-template-columns:1fr;gap:34px;margin-top:8vh}
   #stack{grid-template-columns:1fr;padding:12vh 22px 8vh;min-height:auto}
   #stack .kb-slot{height:470px;order:2}
@@ -295,7 +330,6 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;paddin
   .pc-vis{min-height:260px}
   .pc-par{padding:30px 18px 26px;transform:none!important}
   .pc-info{padding:22px 20px 24px;overflow:visible}
-  .pc-info p{font-size:.92rem}
   .pc-info .plinks{margin-top:8px}
   .phone{width:130px}
   .paper{width:128px}
@@ -346,7 +380,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;paddin
     <div class="layer alt" id="alt" aria-hidden="true">
       <div class="photo"><img src="img/arthur.jpg" alt=""></div>
       <div class="hblock">
-        <p class="hmeta">.</p>
+        <p class="hmeta">Arthur Lacerda · Desenvolvedor Full Stack</p>
         <div class="htxt">
           <span class="ln">Bugs que ninguém</span>
           <span class="ln">nunca viu.</span>
@@ -366,12 +400,12 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;paddin
     <p class="lightup" id="lightup">Sou estudante de Engenharia de Software e estagiário na DeepSoft, onde participo da construção de <em>software científico</em> para óleo e gás. Gosto de resolver problemas reais, dos desafios da indústria às necessidades do cotidiano, e essa curiosidade não termina no expediente. É assim que surgem meus projetos pessoais: um sistema para uma <em>comissão técnica</em> comparar atletas, um app que controla o caixa de uma <em>oficina</em> e uma TV que a <em>minha avó de 82 anos</em> usa sozinha todo dia. Acredito que a boa engenharia começa por entender o problema e termina quando a solução faz diferença na vida de alguém.</p>
     <div class="bio">
       <div><h3>Onde trabalho</h3><p>Desde setembro de 2026 sou estagiário de desenvolvimento na <strong>DeepSoft</strong>, remoto. No dia a dia: C#, .NET e WPF em plugins para o Petrel, com testes, documentação técnica e Azure DevOps. O time em que trabalho recebeu o <strong>Prêmio ANP de Inovação Tecnológica de 2026</strong>.</p></div>
-      <div><h3>O que eu faço</h3><p>Nos meus projetos, o forte é o <strong>backend</strong>: Python, Django e Flask, APIs REST, modelagem de banco e CRUD bem feito. No front, JavaScript, HTML e CSS responsivo. Quando precisa ir para o celular, PWA com Capacitor ou Flutter.</p></div>
+      <div><h3>O que eu faço</h3><p>Nos meus projetos, o forte é o <strong>backend</strong>: Python com FastAPI e Django, C# com .NET, APIs REST e modelagem de banco. No front, React, JavaScript e CSS responsivo. Quando precisa ir para o celular, PWA com Capacitor ou Android em Java.</p></div>
       <div><h3>De onde venho</h3><p>Curso Engenharia de Software na <strong>Universidade de Vassouras</strong> desde 2024, no interior do Rio. Tenho inglês avançado, com o certificado <strong>Cambridge B2 First</strong>, então documentação em inglês não me assusta.</p></div>
     </div>
     <div class="facts">
+      <div class="premio"><b>ANP 2026</b><span>Prêmio de Inovação Tecnológica, recebido pelo time em que trabalho</span></div>
       <div><b>5</b><span>projetos em uso ou no ar</span></div>
-      <div><b>24</b><span>tecnologias no teclado aí embaixo</span></div>
       <div><b>B2</b><span>inglês com certificado Cambridge</span></div>
       <div><b>1</b><span>avó satisfeita com a TV</span></div>
     </div>
@@ -394,7 +428,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;paddin
     <span data-anchor="hide" style="position:absolute;left:50%;top:50vh;width:10px;height:10px"></span>
     <span data-anchor="hide" style="position:absolute;left:50%;bottom:50vh;width:10px;height:10px"></span>
     <div class="pin">
-      <div class="ptop"><span id="pcount">00 / 05</span><span class="pprog"><i id="pprog"></i></span></div>
+      <div class="ptop" id="pnav" role="group" aria-label="Ir para o projeto"><button type="button" aria-label="Desempenho de Atletas">01</button><button type="button" aria-label="TV Fácil">02</button><button type="button" aria-label="Bot de Builds">03</button><button type="button" aria-label="Estúdio JR">04</button><button type="button" aria-label="AnalisaMega">05</button></div>
       <div class="track" id="track">
         <div class="pintro">
           <p class="eyebrow">Projetos</p>
@@ -405,14 +439,13 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;paddin
 
         <article class="pcard"><div class="pc-in">
           <div class="pc-vis"><span class="badge">no ar</span><div class="pc-par">
-            <div class="browser"><div class="bb"><i></i><i></i><i></i><em>desempenho-atletas.vercel.app</em></div><img src="img/atletas.jpg" alt="Tela de login do sistema Desempenho de Atletas, com o desenho de um campo de futebol"></div>
-          </div></div>
+            <div class="browser"><div class="bb"><i></i><i></i><i></i><em>desempenho-atletas.vercel.app</em></div><img src="img/atletas-comparar.jpg" width="1000" height="875" alt="Comparação entre dois atletas fictícios: gráfico de radar com as métricas físicas e técnicas e a nota geral de cada um"></div>
+          </div><span class="cap-note">atletas fictícios</span></div>
           <div class="pc-info">
             <span class="pnum">01 / 05</span>
             <h3>Desempenho de Atletas</h3>
-            <p class="psub">Monitoramento físico, técnico, de saúde e psicológico de atletas de futebol</p>
-            <p>Reúne os dados de cada atleta e gera indicadores para comparar jogadores da mesma posição e acompanhar a evolução. Projeto de extensão da Universidade de Vassouras.</p>
-            <ul><li>Login com JWT e 5 perfis de acesso</li><li>Indicadores estatísticos por posição, com gráficos</li><li>Modo visitante: entre sem cadastro, só leitura</li></ul>
+            <p class="psub">Dados físicos, técnicos, de saúde e psicológicos de atletas de futebol</p>
+            <dl class="hist"><dt>Desafio</dt><dd>Comparar um zagueiro com um meia sem ser injusto com nenhum dos dois.</dd><dt>Decisão</dt><dd>Cada atleta é medido contra quem joga na mesma posição, de 0 a 100. Com poucos jogadores para comparar, a nota não aparece.</dd><dt>Resultado</dt><dd>De 2 a 4 atletas lado a lado, em cinco perfis de acesso. Projeto de extensão da Universidade de Vassouras.</dd></dl>
             <div class="tags"><span>React</span><span>TypeScript</span><span>FastAPI</span><span>PostgreSQL</span><span>Docker</span></div>
             <div class="plinks"><a class="btn solid mag" href="https://desempenho-atletas.vercel.app" target="_blank" rel="noopener">Entrar como visitante ↗</a><span class="btn off">Código privado</span></div>
           </div>
@@ -426,8 +459,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;paddin
             <span class="pnum">02 / 05</span>
             <h3>TV Fácil</h3>
             <p class="psub">Launcher Android TV acessível para idosos</p>
-            <p>Feito para a minha avó de 82 anos. Ligou a TV, aparece um menu com cartões grandes dos canais; se ninguém mexer, o canal favorito abre sozinho. Em uso todo dia.</p>
-            <ul><li>Detecta pelo HDMI quando a TV liga</li><li>Abre o canal ao vivo e tenta de novo se travar</li><li>Canais configurados em JSON, sem recompilar</li></ul>
+            <dl class="hist"><dt>Desafio</dt><dd>Minha avó, de 82 anos, passava por várias telas até chegar ao canal.</dd><dt>Decisão</dt><dd>Fiz uma tela inicial em Java puro, sem bibliotecas, que percebe pelo HDMI quando a TV liga.</dd><dt>Resultado</dt><dd>Ela liga a TV e o canal favorito abre sozinho. Em uso todo dia.</dd></dl>
             <div class="tags"><span>Android</span><span>Java</span><span>Android TV</span><span>Acessibilidade</span></div>
             <div class="plinks"><a class="btn mag" href="https://github.com/ArthurLacerdaa/tv-facil" target="_blank" rel="noopener">Código ↗</a></div>
           </div>
@@ -449,8 +481,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;paddin
             <span class="pnum">03 / 05</span>
             <h3>Bot de Builds · Delta Force</h3>
             <p class="psub">Bot de Discord que organiza builds de armas da comunidade</p>
-            <p>O jogador cola o código da build e o bot entende sozinho a classe, a arma e o modo, publica no fórum certo e deixa a comunidade votar, buscar e ranquear.</p>
-            <ul><li>Parser tolerante a acentos e apelidos, com testes</li><li>Um tópico por arma, com tags por classe</li><li>Temporada deduzida pela data da mensagem</li></ul>
+            <dl class="hist"><dt>Desafio</dt><dd>Cada jogador escreve o nome da arma de um jeito, com apelido e sem acento.</dd><dt>Decisão</dt><dd>Um leitor próprio, coberto por testes, descobre sozinho a classe, a arma e o modo.</dd><dt>Resultado</dt><dd>Um tópico por arma, com votação e ranking. As builds continuam lá mesmo com o bot desligado.</dd></dl>
             <div class="tags"><span>C#</span><span>.NET 8</span><span>Discord.Net</span><span>EF Core</span><span>xUnit</span></div>
             <div class="plinks"><a class="btn mag" href="https://github.com/ArthurLacerdaa/delta-builds-bot" target="_blank" rel="noopener">Código ↗</a></div>
           </div>
@@ -467,8 +498,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;paddin
             <span class="pnum">04 / 05</span>
             <h3>Estúdio JR</h3>
             <p class="psub">App de gestão para uma oficina de pintura e funilaria</p>
-            <p>Feito para um negócio real e usado no dia a dia. Cada carro vira um serviço com placa, fotos de antes e depois, prazo, pagamentos e lucro. Mostra quem ainda deve, avisa o cliente no WhatsApp e gera orçamento e recibo em PDF.</p>
-            <ul><li>PDF em papel timbrado, com valor por extenso e assinatura da oficina</li><li>Funciona sem internet e faz cópia de segurança sozinho</li><li>APK assinado para Android, revisado em várias rodadas</li></ul>
+            <dl class="hist"><dt>Desafio</dt><dd>Uma oficina de verdade, que precisava de controle e não queria planilha.</dd><dt>Decisão</dt><dd>Tudo fica no próprio celular: funciona sem internet, sem mensalidade e com cópia de segurança automática.</dd><dt>Resultado</dt><dd>Usado no dia a dia. Cada carro tem fotos, prazo, pagamentos e lucro, e o orçamento sai em PDF timbrado.</dd></dl>
             <div class="tags"><span>React</span><span>Capacitor</span><span>PWA</span></div>
             <div class="plinks"><a class="btn mag" href="https://github.com/ArthurLacerdaa/estudio-jr-app" target="_blank" rel="noopener">Código ↗</a></div>
           </div>
@@ -482,8 +512,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;paddin
             <span class="pnum">05 / 05</span>
             <h3>AnalisaMega</h3>
             <p class="psub">Estatísticas dos sorteios da Mega-Sena e da Lotofácil</p>
-            <p>Um script em Python baixa os resultados oficiais e calcula as estatísticas; o site mostra o volante em mapa de calor, rankings, atrasos e um gerador de jogos. Tudo se atualiza sozinho todo dia.</p>
-            <ul><li>Quase 7 mil sorteios analisados</li><li>Atualização diária com GitHub Actions</li></ul>
+            <dl class="hist"><dt>Desafio</dt><dd>A Caixa bloqueava o servidor que busca os resultados, e a atualização automática parava.</dd><dt>Decisão</dt><dd>O script baixa só os sorteios que faltam e tem uma fonte reserva.</dd><dt>Resultado</dt><dd>Quase 7 mil sorteios analisados, atualizados todo dia sem ninguém mexer.</dd></dl>
             <div class="tags"><span>Python</span><span>JavaScript</span><span>GitHub Actions</span><span>Vercel</span></div>
             <div class="plinks"><a class="btn solid mag" href="https://analisamega.vercel.app" target="_blank" rel="noopener">Ver ao vivo ↗</a><a class="btn mag" href="https://github.com/ArthurLacerdaa/Mega-Analise" target="_blank" rel="noopener">Código ↗</a></div>
           </div>
@@ -636,7 +665,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;paddin
   };
   let STATES = narrow.matches ? STATES_MOB : STATES_DESK;
   const kb = $('#kb'), tilt = $('#kb .tilt');
-  const anchors = $$('[data-anchor]');
+  const anchors = $$('[data-anchor]'), slots = $$('.kb-slot');
   let kbOpacity = 0, kbMode = 'hide';
   // tamanho visual do teclado deitado: ~660 x 420 px na escala 1
   // no celular (4 colunas): ~380 x 470 px
@@ -646,20 +675,24 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;paddin
 
   /* ---------- cursor + lente ---------- */
   const cur = $('#cur'), ring = $('#ring');
-  let mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my;
-  addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; }, { passive: true });
+  let mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my, mexeu = false;
+  addEventListener('pointermove', e => {
+    mx = e.clientX; my = e.clientY;
+    if (!mexeu) { mexeu = true; rx = mx; ry = my; }
+    acorda();
+  }, { passive: true });
   function setRing(on) { ring.classList.toggle('hot', on); }
   $$('a,button,.btn').forEach(el => {
     if (el.classList.contains('key')) return;
     el.addEventListener('pointerenter', () => setRing(true));
     el.addEventListener('pointerleave', () => setRing(false));
   });
-  const hero = $('#hero'), alt = $('#alt'), lensRing = $('#lensRing');
+  const hero = $('#hero'), alt = $('#alt'), lensRing = $('#lensRing'), hblock = $('.base .hblock');
   let lr = 0;
   // no celular a lente segue o dedo; sem toque, ela passeia sozinha
   let tx = 0, ty = 0, lastTouch = -1e9, ax = 0, ay = 0;
   const hintEl = $('.touch-hint');
-  const onTouch = e => { const p = e.touches[0]; if (!p) return; tx = p.clientX; ty = p.clientY; lastTouch = performance.now(); hintEl.classList.add('gone'); };
+  const onTouch = e => { const p = e.touches[0]; if (!p) return; tx = p.clientX; ty = p.clientY; lastTouch = performance.now(); hintEl.classList.add('gone'); acorda(4600); };
   hero.addEventListener('touchstart', onTouch, { passive: true });
   hero.addEventListener('touchmove', onTouch, { passive: true });
   /* ---------- menu do celular ---------- */
@@ -679,13 +712,22 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;paddin
   });
 
   /* ---------- projetos: rolagem lateral, parallax e inclinação ---------- */
-  const proj = $('#projetos'), track = $('#track'), cards = $$('.pcard'), pprog = $('#pprog'), pcount = $('#pcount');
+  const proj = $('#projetos'), track = $('#track'), cards = $$('.pcard');
+  const pbtns = $$('#pnav button');
+  const RITMO = .5; // metade da rolagem: cada giro da roda anda o dobro para o lado
   let dist = 0;
+  function irPara(j) {
+    const c = cards[j], p = clamp((c.offsetLeft + c.offsetWidth / 2 - innerWidth / 2) / Math.max(1, dist));
+    scrollTo({ top: proj.offsetTop + p * (proj.offsetHeight - innerHeight), behavior: reduce ? 'auto' : 'smooth' });
+  }
+  pbtns.forEach((b, j) => b.addEventListener('click', () => irPara(j)));
+  // navegando pela tecla Tab, traz o cartão para a tela
+  cards.forEach((c, j) => c.addEventListener('focusin', e => { if (!narrow.matches && e.target.matches(':focus-visible')) { $('.pin').scrollLeft = 0; irPara(j); } }));
   function sizeProjects() {
     STATES = narrow.matches ? STATES_MOB : STATES_DESK;
     if (narrow.matches) { dist = 0; proj.style.height = ''; return; }
     dist = Math.max(0, track.scrollWidth - innerWidth);
-    proj.style.height = (innerHeight + dist) + 'px';
+    proj.style.height = (innerHeight + dist * RITMO) + 'px';
   }
   if (fine) cards.forEach(c => {
     const inn = c.firstElementChild;
@@ -698,6 +740,12 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;paddin
 
   /* ---------- loop principal ---------- */
   const navLinks = $$('nav li a');
+  // o laço para quando nada muda (poupa bateria) e volta com rolagem, mouse, toque ou redimensionamento
+  let raf = 0, ate = 0;
+  function acorda(ms = 1400) {
+    ate = Math.max(ate, performance.now() + ms);
+    if (!raf) raf = requestAnimationFrame(frame);
+  }
   function frame(t) {
     const vh = innerHeight, vw = innerWidth;
     const doc = document.documentElement;
@@ -714,11 +762,14 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;paddin
     if (fine) {
       lx = mx - lb.left; ly = my - lb.top;
       const inside = my > lb.top && my < lb.bottom;
-      target = inside ? clamp(vw * .11, 110, 190) : 0;
-      cur.classList.toggle('hide', lr > 20); ring.classList.toggle('hide', lr > 20);
+      // só abre depois que o mouse mexe, para não cobrir o nome ao carregar
+      target = inside && mexeu ? clamp(vw * .11, 110, 190) : 0;
+      cur.classList.toggle('hide', lr > 20 || !mexeu); ring.classList.toggle('hide', lr > 20 || !mexeu);
     } else {
       const tt = reduce ? 0 : t;
-      const auto = [lb.width * (.5 + .3 * Math.sin(tt / 1900)), lb.height * (.62 + .2 * Math.sin(tt / 1300 + 1))];
+      // passeia só pela foto, acima do nome e da frase
+      const teto = lb.height * .3, chao = Math.max(teto, hblock.offsetTop - 96);
+      const auto = [lb.width * (.5 + .2 * Math.sin(tt / 1900)), lerp(teto, chao, .5 + .5 * Math.sin(tt / 1300 + 1))];
       const since = t - lastTouch;
       // dedo na tela: segue o dedo; depois de 2,5 s sem toque, volta a passear devagar
       const w = since < 2500 ? 1 : clamp(1 - (since - 2500) / 1500);
@@ -734,19 +785,31 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;paddin
     lensRing.style.opacity = lr > 4 ? 1 : 0;
 
     // teclado viajando entre âncoras
+    let st, x, y;
+    if (narrow.matches) {
+      // no celular ele não viaja: aparece só dentro do espaço dele, sem passar por cima dos links
+      let melhor = 0, alvo = null;
+      slots.forEach(a => { const r = a.getBoundingClientRect(), v = (Math.min(r.bottom, vh) - Math.max(r.top, 0)) / r.height; if (v > melhor) { melhor = v; alvo = { r, m: a.dataset.anchor }; } });
+      kbMode = alvo ? alvo.m : 'hide';
+      const r = alvo ? alvo.r : { left: 0, top: 0, width: 0, height: 0 }, base = STATES[kbMode];
+      x = r.left + r.width / 2; y = r.top + r.height / 2;
+      st = { ...base, s: base.s * fit(r.width, r.height, kbMode), o: alvo ? clamp((melhor - .2) / .4) : 0 };
+    } else {
     const pts = anchors.map(a => { const r = a.getBoundingClientRect(), m = a.dataset.anchor; return { x: r.left + r.width / 2, y: r.top + r.height / 2, st: { ...STATES[m], s: STATES[m].s * fit(r.width, r.height, m) }, m }; });
     let i = 0;
     while (i < pts.length - 1 && pts[i + 1].y <= vh / 2) i++;
     const A = pts[i], B = pts[Math.min(i + 1, pts.length - 1)];
     const k = A === B ? 0 : ease(clamp((vh / 2 - A.y) / (B.y - A.y)));
-    const st = {}; for (const p in A.st) st[p] = lerp(A.st[p], B.st[p], k);
-    let x = lerp(A.x, B.x, k), y = lerp(A.y, B.y, k);
+    st = {}; for (const p in A.st) st[p] = lerp(A.st[p], B.st[p], k);
+    x = lerp(A.x, B.x, k); y = lerp(A.y, B.y, k);
     kbMode = k < .5 ? A.m : B.m;
-    if (!reduce) y += Math.sin(t / 900) * 6;
+    if (!reduce && fine) y += Math.sin(t / 900) * 6;
+    }
     const px = fine ? (mx / vw - .5) : 0, py = fine ? (my / vh - .5) : 0;
     kb.style.transform = `translate(${x}px,${y}px) translate(-50%,-50%) scale(${st.s})`;
     tilt.style.transform = `rotateX(${st.rx - py * 10}deg) rotateY(${st.ry + px * 12}deg) rotateZ(${st.rz}deg)`;
     kbOpacity = st.o; kb.style.opacity = st.o.toFixed(3);
+    kb.style.visibility = st.o < .02 ? 'hidden' : 'visible';
     kb.style.pointerEvents = st.o > .6 ? 'auto' : 'none';
 
     // texto que acende
@@ -760,7 +823,6 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;paddin
     const pr = proj.getBoundingClientRect();
     const pp = clamp(-pr.top / Math.max(1, pr.height - vh));
     track.style.transform = `translateX(${-pp * dist}px)`;
-    pprog.style.transform = `scaleX(${pp})`;
     let best = 0, bd = 1e9;
     cards.forEach((c, j) => {
       const cr = c.getBoundingClientRect(), d = (cr.left + cr.width / 2 - vw / 2) / vw;
@@ -769,19 +831,24 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;paddin
       par.style.transform = `translateX(${d * -90}px) scale(${1 + Math.min(Math.abs(d), 1) * .22})`;
       c.style.transform = `rotateY(${clamp(d, -1, 1) * -12}deg)`;
     });
-    pcount.textContent = String(bd < .6 ? best : 0).padStart(2, '0') + ' / 05';
+    pbtns.forEach((b, j) => { if (bd < .6 && j + 1 === best) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
     }
 
     // link ativo do menu
     navLinks.forEach(a => { const s = $(a.getAttribute('href')).getBoundingClientRect(); a.classList.toggle('on', s.top < vh / 2 && s.bottom > vh / 2); });
 
-    requestAnimationFrame(frame);
+    raf = t < ate || (fine && !reduce && kbOpacity > .02) ? requestAnimationFrame(frame) : 0;
   }
 
   sizeProjects();
-  addEventListener('resize', sizeProjects);
-  addEventListener('load', sizeProjects);
-  requestAnimationFrame(frame);
+  addEventListener('resize', () => { sizeProjects(); acorda(); });
+  addEventListener('load', () => { sizeProjects(); acorda(); });
+  addEventListener('scroll', () => acorda(), { passive: true });
+  acorda(8000);
+
+  // o servidor do sistema de atletas dorme sem uso e leva quase 1 minuto para acordar:
+  // um toque aqui adianta isso enquanto a pessoa lê a página
+  addEventListener('load', () => { fetch('https://desempenho-atletas-api.onrender.com/api/health', { mode: 'no-cors' }).catch(() => {}); });
 })();
 </script>
 </body>
